@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="35.0996" height="36.7002" viewBox="0 0 35.0996 36.7002" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Union" filter="url(#filter0_i_0_371)">
+<path d="M2.39941 31.8994C3.72488 31.8994 4.79977 32.9743 4.7998 34.2998C4.7998 35.6253 3.7249 36.7002 2.39941 36.7002C1.07413 36.7 0 35.6251 0 34.2998C3.53031e-05 32.9745 1.07415 31.8996 2.39941 31.8994ZM17.5996 0C27.2645 9.89582e-05 35.0996 7.83508 35.0996 17.5C35.0995 27.1648 27.2644 34.9999 17.5996 35C15.6945 35 13.8605 34.6957 12.1436 34.1328C11.7784 34.0131 11.3845 34.021 11.0127 34.1182C10.5614 34.2361 10.0879 34.2998 9.59961 34.2998C6.50707 34.2996 3.9992 31.7927 3.99902 28.7002C3.99902 28.5824 3.96294 28.4673 3.88965 28.375C1.51763 25.3886 0.0996661 21.61 0.0996094 17.5C0.0996094 7.83513 7.93478 0.000175935 17.5996 0Z" fill="#2B2F36"/>
+</g>
+<defs>
+<filter id="filter0_i_0_371" x="0" y="0" width="35.0996" height="36.7002" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-1.66667"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_371"/>
+</filter>
+</defs>
+</svg>
