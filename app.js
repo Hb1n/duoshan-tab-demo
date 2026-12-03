@@ -24,7 +24,7 @@ function prepareZaizaiTransition() {
   });
 }
 function settlePage(page) {
-  sharedShadow.style.top = (page === 'zaizai' ? 656.56 : 507.56) + 'px';
+  sharedShadow.style.top = (page === 'chat-input' ? 396.56 : page === 'zaizai' ? 656.56 : 507.56) + 'px';
   main.classList.remove('zaizai-transition');
   main.style.removeProperty('--zaizai-progress');
   pullProgress = 0;
@@ -57,6 +57,78 @@ function animateZaizai(from, to, page, duration = 500) {
   };
   frame = requestAnimationFrame(tick);
 }
+const inputBottom = document.querySelector('#zaizai .chat-bottom').cloneNode(true);
+inputBottom.classList.add('input-bottom');
+document.querySelector('#chat-input').append(inputBottom);
+let typingFrame;
+function appendMessage(text, own = true) {
+  document.querySelectorAll('.messages').forEach(list => {
+    const row = document.createElement('div');
+    row.className = own ? 'message-row own' : 'message-row reply';
+    const bubble = document.createElement('p');
+    bubble.textContent = text;
+    row.append(bubble);
+    list.append(row);
+    const offset = Number(list.dataset.offset || 0) + (own ? 52 : 76);
+    list.dataset.offset = offset;
+    if (!own) list.dataset.hasReply = 'true';
+    const isMe = list.closest('.screen').id === 'me';
+    const replySpace = list.dataset.hasReply ? 22 : 0;
+    list.style.marginTop = (-offset + (isMe ? 0 : replySpace)) + 'px';
+    if (isMe) list.style.setProperty('--message-travel', (137 + replySpace) + 'px');
+    if (!own && !list.closest('.screen').hidden) {
+      row.animate([{opacity:0, transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:250, easing:'ease-out'});
+    }
+  });
+}
+function animateInput(opening) {
+  cancelAnimationFrame(typingFrame);
+  const input = document.getElementById('chat-input');
+  const text = input.querySelector('.input-composer p');
+  if (opening) text.textContent = '';
+  screens.forEach(screen => {
+    screen.hidden = screen !== input;
+    screen.inert = screen.hidden;
+  });
+  main.classList.add('input-transition');
+  const start = performance.now();
+  let frame;
+  let done = false;
+  const update = progress => {
+    main.style.setProperty('--input-progress', progress);
+    sharedShadow.style.top = (656.56 - 260 * progress) + 'px';
+  };
+  update(opening ? 0 : 1);
+  const complete = () => {
+    if (done) return;
+    done = true;
+    cancelAnimationFrame(frame);
+    main.classList.remove('input-transition');
+    main.style.removeProperty('--input-progress');
+    settlePage(opening ? 'chat-input' : 'zaizai');
+    finishTransition = null;
+    if (opening && currentPage === 'chat-input') {
+      const started = performance.now();
+      const fill = now => {
+        if (currentPage !== 'chat-input') return;
+        const count = Math.min(6, Math.floor((now - started) / 65));
+        text.textContent = '讲个冷笑话吧'.slice(0, count);
+        if (count < 6) typingFrame = requestAnimationFrame(fill);
+      };
+      typingFrame = requestAnimationFrame(fill);
+    }
+  };
+  finishTransition = complete;
+  const tick = now => {
+    const t = Math.min(1, (now - start) / 500);
+    const eased = 1 - Math.pow(1 - t, 3);
+    update(opening ? eased : 1 - eased);
+    if (t < 1) frame = requestAnimationFrame(tick);
+    else complete();
+  };
+  frame = requestAnimationFrame(tick);
+}
 function navigate(page) {
   history.pushState(null, '', '#' + page);
   showPage(page);
@@ -69,8 +141,12 @@ function showPage(page) {
   gesture = null;
   const previousPage = currentPage;
   currentPage = page;
-  document.title = '多闪 · ' + ({me:'我',zaizai:'仔仔主页',works:'作品'}[page]);
+  document.title = '多闪 · ' + ({me:'我',zaizai:'仔仔主页',works:'作品','chat-input':'仔仔对话-输入'}[page]);
   resize();
+  if (previousPage === 'zaizai' && page === 'chat-input' || previousPage === 'chat-input' && page === 'zaizai') {
+    animateInput(page === 'chat-input');
+    return;
+  }
   const enteringWorks = previousPage === 'me' && page === 'works';
   const leavingWorks = previousPage === 'works' && page === 'me';
   const settle = () => settlePage(page);
@@ -109,7 +185,7 @@ function showPage(page) {
   animation.onfinish = complete;
 }
 function resize() {
-  const height = location.hash === '#zaizai' ? 846 : 844;
+  const height = 844;
   const scale = Math.min(1, innerWidth / 390, innerHeight / height);
   const main = document.querySelector('main');
   main.style.zoom = scale;
@@ -120,6 +196,19 @@ document.addEventListener('click', event => {
   if (performance.now() < suppressClickUntil) {
     event.preventDefault();
     return;
+  }
+  if (currentPage === 'chat-input') {
+    if (event.target.closest('.send-message')) {
+      if (finishTransition || !document.querySelector('.input-composer p').textContent) return;
+      appendMessage(document.querySelector('.input-composer p').textContent);
+      navigate('zaizai');
+      setTimeout(() => appendMessage('为什么海鸥飞到巴黎就不走了？ 因为巴黎欧莱雅（鸥来呀）', false), 750);
+      return;
+    }
+    if (!event.target.closest('.input-composer, .keyboard')) {
+      navigate('zaizai');
+      return;
+    }
   }
   if (button) navigate(button.dataset.page);
 });
@@ -166,3 +255,20 @@ addEventListener('popstate', () => showPage(location.hash.slice(1)));
 addEventListener('hashchange', () => showPage(location.hash.slice(1)));
 addEventListener('resize', resize);
 showPage(location.hash.slice(1));
+
+const worksScreen = document.getElementById('works');
+const worksScroll = worksScreen.querySelector('.works-scroll');
+const worksTabs = worksScreen.querySelector('.tabs');
+const compactHeader = document.createElement('div');
+compactHeader.className = 'works-compact';
+compactHeader.innerHTML = '<div class="works-compact-nav"><div class="works-compact-left"><button class="works-compact-back" data-page="me" aria-label="返回我"><img src="71b65.svg" alt=""></button><span class="works-compact-name">amoy TINA</span></div><span class="works-search"><img src="feb81.svg" alt="">搜索我的内容</span></div>';
+compactHeader.prepend(document.querySelector('#me .status').cloneNode(true));
+worksScreen.append(compactHeader);
+function syncWorksSticky() {
+  if (worksScreen.hidden) return;
+  const threshold = worksScreen.querySelector('.details').offsetTop
+    + worksScreen.querySelector('.grid').offsetTop - worksTabs.offsetHeight - 88;
+  worksScreen.classList.toggle('is-stuck', worksScroll.scrollTop >= threshold);
+}
+worksScroll.addEventListener('scroll', syncWorksSticky, {passive:true});
+new ResizeObserver(syncWorksSticky).observe(worksScroll);

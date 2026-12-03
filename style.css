@@ -10,7 +10,7 @@
 .zaizai-transition #zaizai>.status{visibility:hidden}
 .zaizai-transition #me>.character{transform:translateY(calc(149px * var(--zaizai-progress)));will-change:transform}
 .zaizai-transition #me .figure-crop{transform:translateY(calc(5.72px * var(--zaizai-progress)))}
-.zaizai-transition #me>.messages{transform:translateY(calc(137px * var(--zaizai-progress)));will-change:transform}
+.zaizai-transition #me>.messages{transform:translateY(calc(var(--message-travel, 137px) * var(--zaizai-progress)));will-change:transform}
 .zaizai-transition #me>.profile-card,
 .zaizai-transition #me>.bottom-nav,
 .zaizai-transition #me>.home-indicator{transform:translateY(calc(280px * var(--zaizai-progress)));will-change:transform}
@@ -30,3 +30,59 @@ main{isolation:isolate;background:#f7f8fa url('2c502.png') 0 0 / 390px 844px no-
 /* Clip the stage without creating a scroll container for fragment navigation. */
 main{overflow:clip}
 .screen{left:0;top:0}
+
+/* Extended works and the static keyboard-open design (1025:34543). */
+.multi-image{position:absolute;right:8px;top:8px}
+.chat-input{background:transparent}
+.chat-input>.chat-bg{display:none}
+.chat-input>.character{top:154px}
+.chat-input>.messages{top:-152px}
+.input-composer{position:absolute;left:12px;top:429px;width:362px;height:92px;padding:14px 18px;background:white;border-radius:22px;box-shadow:0 0 0 .5px #00000059,inset 0 -3px 1px #8eb0cd4d}
+.input-composer p{font-size:15px;line-height:24px;color:#000}
+.input-actions{position:relative;display:flex;justify-content:flex-end;gap:12px;margin-top:12px;height:28px}
+.input-mic{position:absolute;left:0;top:0}
+.keyboard{position:absolute;left:0;top:533px;width:390px;height:313px;background:#e3e4e7;border-radius:25px 25px 0 0;overflow:hidden}
+.keyboard-crop{position:absolute;inset:0;border-radius:25px 25px 60px 60px;overflow:hidden}
+.keyboard-crop img{position:absolute;width:390px;height:270.01%;top:-170.01%;left:0}
+
+.input-actions>img:last-child{transform:rotate(-90deg)}
+
+.send-message{width:28px;height:28px;flex:none}
+.send-message img{transform:rotate(-90deg)}
+.input-placeholder{display:none;position:absolute;left:0;right:0;top:17px;text-align:center;font-size:15px;color:#2b2f3666;line-height:22px}
+.input-transition .chat-input>.character{transform:translateY(calc(260px * (1 - var(--input-progress))))}
+.input-transition .chat-input>.messages{transform:translateY(calc(260px * (1 - var(--input-progress))))}
+.input-transition .input-composer{top:calc(706px - 277px * var(--input-progress));left:calc(14px - 2px * var(--input-progress));height:calc(56px + 36px * var(--input-progress));overflow:hidden}
+.input-transition .input-composer>p,.input-transition .input-actions{opacity:var(--input-progress)}
+.input-transition .input-placeholder{display:block;opacity:calc(1 - var(--input-progress))}
+.input-transition .keyboard{transform:translateY(calc(313px * (1 - var(--input-progress))))}
+.input-transition .chat-input>.top-mask{opacity:var(--input-progress)}
+
+.input-bottom{display:none}
+.input-transition .input-bottom{display:flex;opacity:calc(1 - var(--input-progress));transform:translateY(calc(80px * var(--input-progress)))}
+
+/* Keep sticky tabs inside this screen and outside rounded clipping ancestors. */
+.works{isolation:isolate}
+.works .details{overflow:visible}
+.works .details-bg{border-radius:16px 16px 0 0}
+.works .tabs{position:sticky;top:88px;z-index:8;width:390px;border-radius:0}
+.works-compact{position:absolute;left:0;right:0;top:0;height:88px;background:white;z-index:9;display:none}
+.works-compact::after{content:"";position:absolute;left:0;right:0;top:100%;height:1px;background:white}
+.works-compact-nav{position:absolute;top:47px;left:16px;right:16px;height:41px;display:flex;align-items:center;justify-content:space-between}
+.works-compact-name{font-size:17px;font-weight:600;line-height:24px}
+.works-search{display:flex;align-items:center;gap:5px;margin-left:auto;margin-right:18px;background:#f4f4f5;border-radius:24px;padding:7px 12px;color:#73747c;font-size:15px;line-height:18px}
+.search-symbol{width:13px;height:13px;border:2px solid #a8a9ad;border-radius:50%;position:relative}
+.search-symbol::after{content:"";position:absolute;width:6px;height:2px;background:#a8a9ad;right:-5px;bottom:-3px;transform:rotate(45deg);border-radius:2px}
+
+
+.works.is-stuck .works-compact{display:block}
+.works.is-stuck>.status,.works.is-stuck>.back{visibility:hidden}
+.works.is-stuck .details,.works.is-stuck .details-bg,.works.is-stuck .tabs{border-radius:0}
+
+/* Figma 1027:38211: back + name on the left, search only on the right. */
+.works-compact-nav{top:44px;height:44px}
+.works-compact-left{display:flex;align-items:center;gap:4px}
+.works-compact-back{width:32px;height:32px;display:grid;place-items:center}
+.works-compact-back img{transform:rotate(90deg)}
+.works-compact-name{font-weight:500}
+.works-search{margin:0;padding:6px 10px;gap:2px;font-size:14px;line-height:20px;color:#16182399;background:#1618230d}
