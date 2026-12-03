@@ -26,3 +26,7 @@ main{isolation:isolate;background:#f7f8fa url('2c502.png') 0 0 / 390px 844px no-
 .me,.zaizai{background:transparent}
 .me>.base-bg,.me>.chat-bg,.zaizai>.chat-bg,.character>.shadow{display:none}
 .shared-shadow{position:absolute;left:-9px;top:507.56px;mix-blend-mode:overlay;pointer-events:none}
+
+/* Clip the stage without creating a scroll container for fragment navigation. */
+main{overflow:clip}
+.screen{left:0;top:0}

@@ -58,7 +58,7 @@ function animateZaizai(from, to, page, duration = 500) {
   frame = requestAnimationFrame(tick);
 }
 function navigate(page) {
-  location.hash = page;
+  history.pushState(null, '', '#' + page);
   showPage(page);
 }
 
@@ -162,6 +162,7 @@ function releasePull(event) {
 main.addEventListener('pointerup', releasePull);
 main.addEventListener('pointercancel', releasePull);
 main.addEventListener('lostpointercapture', releasePull);
+addEventListener('popstate', () => showPage(location.hash.slice(1)));
 addEventListener('hashchange', () => showPage(location.hash.slice(1)));
 addEventListener('resize', resize);
 showPage(location.hash.slice(1));
